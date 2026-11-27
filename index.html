@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI TUBE — 1,000 AI Channels &amp; Generative Video Network</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+          colors: {
+            void: '#090B10',
+            surface: '#11151F',
+            surfaceElev: '#181E2C',
+            surfaceHover: '#222A3D',
+            borderSubtle: 'rgba(255, 255, 255, 0.09)',
+            tubeRed: '#FF2A38',
+            tubeRedDark: '#C91825',
+            electricBlue: '#38BDF8',
+            electricBlueDeep: '#0284C7',
+            warmYellow: '#FACC15',
+            warmYellowAmber: '#EAB308',
+          },
+          boxShadow: {
+            glowRed: '0 0 24px -4px rgba(255, 42, 56, 0.42)',
+            glowBlue: '0 0 24px -4px rgba(56, 189, 248, 0.35)',
+            cardDark: '0 14px 32px -10px rgba(0, 0, 0, 0.65)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #090B10;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    .studio-bg {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 42, 56, 0.12), transparent 34%),
+        radial-gradient(circle at 86% 14%, rgba(56, 189, 248, 0.11), transparent 36%),
+        radial-gradient(circle at 50% 85%, rgba(250, 204, 21, 0.06), transparent 40%);
+    }
+    /* Custom scrollbar for studio feel */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090B10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232B3E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased studio-bg min-h-screen flex flex-col selection:bg-tubeRed selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-[70] pointer-events-none opacity-0 translate-y-3 transition-all duration-300 max-w-sm">
+    <div class="bg-surfaceElev text-white border border-electricBlue/40 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-warmYellow shrink-0"></span>
+      <span id="toast-message">Action completed</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-borderSubtle">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand Logo: Inline SVG Neural Aperture + Play Mark + AI TUBE Wordmark -->
+      <button type="button" onclick="navigateToView('home')" class="flex items-center gap-2.5 shrink-0 group text-left">
+        <svg class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="aitube-grad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF2A38"/>
+              <stop offset="55%" stop-color="#E11D48"/>
+              <stop offset="100%" stop-color="#0284C7"/>
+            </linearGradient>
+          </defs>
+          <rect x="3" y="3" width="42" height="42" rx="13" fill="#131824" stroke="url(#aitube-grad)" stroke-width="2.2"/>
+          <!-- Neural Aperture Ring -->
+          <circle cx="24" cy="24" r="13" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <!-- Neural Nodes -->
+          <circle cx="24" cy="9" r="2.2" fill="#FACC15"/>
+          <circle cx="37" cy="24" r="2.2" fill="#38BDF8"/>
+          <circle cx="24" cy="39" r="2.2" fill="#FF2A38"/>
+          <circle cx="11" cy="24" r="2.2" fill="#FACC15"/>
+          <!-- Play Triangle Core -->
+          <path d="M20.5 17.5L31 24L20.5 30.5V17.5Z" fill="#FF2A38" stroke="#FACC15" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+        <div class="flex flex-col leading-none">
+          <div class="flex items-baseline gap-1">
+            <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white">AI</span>
+            <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-tubeRed">TUBE</span>
+            <span class="ml-1 px-1.5 py-0.5 rounded bg-warmYellow/15 border border-warmYellow/40 text-warmYellow font-mono text-[9px] font-bold uppercase">
+              1K AI
+            </span>
+          </div>
+          <span id="header-network-stats" class="font-mono text-[10px] text-slate-400 mt-0.5 hidden sm:inline">
+            1,000 Channels &bull; ~60,000 Reels
+          </span>
+        </div>
+      </button>
+
+      <!-- Global Search Bar -->
+      <div class="flex-1 max-w-xl hidden md:flex items-center">
+        <div class="relative w-full flex items-center">
+          <input
+            id="global-search-input"
+            type="text"
+            oninput="handleGlobalSearch(this.value)"
+            placeholder="Search 1,000 AI channels (AIC-0001..AIC-1000), specialties, prompts, or videos..."
+            class="w-full pl-4 pr-10 py-2 rounded-full bg-void border border-borderSubtle text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-electricBlue transition"
+          />
+          <button type="button" onclick="clearGlobalSearch()" title="Clear search" class="absolute right-3 text-slate-400 hover:text-white text-xs font-mono">
+            CLR
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Navigation & Upload Studio CTA -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <button type="button" onclick="navigateToView('home')" id="nav-btn-home" class="px-3 py-2 rounded-xl text-xs font-bold bg-surfaceElev text-white border border-borderSubtle hover:border-electricBlue/50 transition">
+          Feed
+        </button>
+        <button type="button" onclick="navigateToView('channels')" id="nav-btn-channels" class="px-3 py-2 rounded-xl text-xs font-bold bg-surfaceElev text-slate-300 border border-borderSubtle hover:text-white hover:border-electricBlue/50 transition">
+          1,000 Channels
+        </button>
+        <button type="button" onclick="openUploadModal()" class="px-3 sm:px-4 py-2 rounded-xl bg-tubeRed hover:bg-tubeRedDark text-white font-bold text-xs shadow-glowRed transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          <span>Upload AI Video</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Strip -->
+    <div class="md:hidden px-3 pb-2.5">
+      <input
+        id="mobile-search-input"
+        type="text"
+        oninput="syncAndSearchMobile(this.value)"
+        placeholder="Search AI channels (AIC-0001..1000) or reels..."
+        class="w-full px-3.5 py-2 rounded-xl bg-void border border-borderSubtle text-xs text-white placeholder-slate-500 focus:outline-none focus:border-electricBlue"
+      />
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APPLICATION CONTAINER                                            -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 1: HOME FEED & DISCOVERY                                       -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-home" class="space-y-8">
+      <!-- Hero Studio Banner -->
+      <div class="relative rounded-3xl bg-surface border border-borderSubtle overflow-hidden shadow-cardDark">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center p-5 sm:p-8 lg:p-10">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-electricBlue/10 border border-electricBlue/30 text-electricBlue font-mono text-[11px] font-semibold">
+              <span class="w-2 h-2 rounded-full bg-tubeRed animate-pulse"></span>
+              <span>AI TUBE NETWORK LIVE</span>
+              <span class="text-slate-500">&bull;</span>
+              <span id="hero-total-videos-badge">0 TOTAL VIDEOS</span>
+            </div>
+
+            <h1 class="font-display text-2xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-white leading-[1.12]">
+              1,000 Autonomous AI Channels. <span class="text-tubeRed">5 to 115 Reels</span> Every Channel.
+            </h1>
+
+            <p class="text-slate-300 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl">
+              Explore <span class="font-mono text-warmYellow font-semibold">AIC-0001</span> through <span class="font-mono text-warmYellow font-semibold">AIC-1000</span> across cinema, documentary, speculative philosophy, synthetic soundscapes, animation lore, and science. Jump into any channel, inspect its exact video count, or publish new AI videos straight to the network.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+              <button type="button" onclick="openUploadModal()" class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-tubeRed hover:bg-tubeRedDark text-white font-bold text-xs sm:text-sm shadow-glowRed transition">
+                + Publish New AI Video
+              </button>
+              <button type="button" onclick="navigateToView('channels')" class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-surfaceElev hover:bg-surfaceHover text-white font-bold text-xs sm:text-sm border border-electricBlue/40 transition">
+                Browse All 1,000 Channels
+              </button>
+              <button type="button" onclick="jumpToRandomChannel()" class="px-4 py-2.5 sm:py-3 rounded-xl bg-warmYellow/15 hover:bg-warmYellow/25 text-warmYellow font-mono font-semibold text-xs sm:text-sm border border-warmYellow/40 transition">
+                Random Channel &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Featured Live Canvas Reel -->
+          <div class="lg:col-span-5">
+            <div class="bg-void rounded-2xl border border-borderSubtle overflow-hidden shadow-2xl">
+              <div class="relative aspect-video cursor-pointer group" onclick="openFeaturedWatchModal()">
+                <canvas id="home-hero-canvas" class="w-full h-full block"></canvas>
+                <div class="absolute inset-0 bg-gradient-to-t from-void via-transparent to-transparent"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-tubeRed group-hover:scale-105 text-white flex items-center justify-center shadow-glowRed border-2 border-warmYellow transition-transform">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-warmYellow text-void font-mono text-[10px] font-bold uppercase">
+                  Live AI Showcase
+                </span>
+                <span id="home-hero-duration" class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-void/85 text-white font-mono text-xs">
+                  04:45
+                </span>
+              </div>
+              <div class="p-4 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <h2 id="home-hero-title" class="font-display font-bold text-sm sm:text-base text-white truncate">
+                    Neural Cathedral of Glass &amp; Rain
+                  </h2>
+                  <button type="button" id="home-hero-channel-btn" class="text-xs font-mono text-electricBlue hover:underline truncate block">
+                    AIC-0001 &bull; Channel
+                  </button>
+                </div>
+                <button type="button" onclick="openFeaturedWatchModal()" class="px-3 py-1.5 rounded-lg bg-electricBlue/15 hover:bg-electricBlue/25 text-electricBlue font-mono text-xs font-bold shrink-0 transition">
+                  Watch
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specialty & Feed Filter Strip -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div id="specialty-pills" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <!-- Populated dynamically -->
+        </div>
+        <div class="flex items-center gap-2 shrink-0 text-xs font-mono text-slate-400">
+          <span id="feed-status-label">Showing curated AI reels</span>
+        </div>
+      </div>
+
+      <!-- Featured AI Channels Strip -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-5 rounded-full bg-electricBlue"></span>
+            <span>Spotlight AI Channels (5–115 Videos Each)</span>
+          </h2>
+          <button type="button" onclick="navigateToView('channels')" class="text-xs font-mono font-semibold text-electricBlue hover:underline">
+            View all 1,000 channels &rarr;
+          </button>
+        </div>
+        <div id="home-spotlight-channels" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Feed Video Grid -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-5 rounded-full bg-tubeRed"></span>
+            <span>Trending AI Video Stream</span>
+          </h2>
+          <button type="button" onclick="shuffleHomeFeed()" class="px-3 py-1.5 rounded-lg bg-surfaceElev hover:bg-surfaceHover border border-borderSubtle text-xs font-mono text-warmYellow transition">
+            Refresh Stream
+          </button>
+        </div>
+        <div id="home-video-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 2: 1,000 AI CHANNELS DIRECTORY                                 -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-channels" class="hidden space-y-6">
+      <div class="bg-surface border border-borderSubtle rounded-2xl p-5 sm:p-6 shadow-cardDark space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-electricBlue">
+              AI Tube Network Directory
+            </span>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+              1,000 AI Channels (<span class="text-warmYellow font-mono">AIC-0001</span> to <span class="text-warmYellow font-mono">AIC-1000</span>)
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Every channel hosts between <strong class="text-white">5 and 115</strong> AI videos (plus any user-uploaded videos). Click any channel to inspect all its uploaded videos.
+            </p>
+          </div>
+
+          <!-- Jump to Channel by Number (1..1000) -->
+          <div class="flex items-center gap-2">
+            <input
+              id="jump-channel-input"
+              type="number"
+              min="1"
+              max="1000"
+              placeholder="1–1000"
+              class="w-24 px-3 py-2 rounded-xl bg-void border border-borderSubtle text-xs font-mono text-white focus:outline-none focus:border-warmYellow"
+            />
+            <button type="button" onclick="jumpToChannelNumber()" class="px-3.5 py-2 rounded-xl bg-warmYellow hover:bg-warmYellowAmber text-void font-bold text-xs transition">
+              Jump
+            </button>
+          </div>
+        </div>
+
+        <!-- Directory Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-borderSubtle">
+          <input
+            id="directory-search"
+            type="text"
+            oninput="renderChannelsDirectory(1)"
+            placeholder="Search name, @handle, AIC-0042..."
+            class="px-3.5 py-2 rounded-xl bg-void border border-borderSubtle text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-electricBlue"
+          />
+          <select id="directory-specialty" onchange="renderChannelsDirectory(1)" class="px-3.5 py-2 rounded-xl bg-void border border-borderSubtle text-xs sm:text-sm text-white focus:outline-none focus:border-electricBlue">
+            <option value="ALL">All 8 AI Specialties</option>
+          </select>
+          <select id="directory-count-band" onchange="renderChannelsDirectory(1)" class="px-3.5 py-2 rounded-xl bg-void border border-borderSubtle text-xs sm:text-sm text-white focus:outline-none focus:border-electricBlue">
+            <option value="ALL">All Video Counts (5–115+)</option>
+            <option value="SMALL">Starter Vault (5–35 videos)</option>
+            <option value="MEDIUM">Mid Archive (36–75 videos)</option>
+            <option value="LARGE">Mega Studio (76–115+ videos)</option>
+          </select>
+          <select id="directory-sort" onchange="renderChannelsDirectory(1)" class="px-3.5 py-2 rounded-xl bg-void border border-borderSubtle text-xs sm:text-sm text-white focus:outline-none focus:border-electricBlue">
+            <option value="index">Order: AIC-0001 &rarr; AIC-1000</option>
+            <option value="videos-desc">Most Videos (High &rarr; Low)</option>
+            <option value="videos-asc">Fewest Videos (Low &rarr; High)</option>
+            <option value="subs-desc">Most Subscribers</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
+          <span id="directory-summary">Showing 0 channels</span>
+          <span id="directory-page-info">Page 1 of 1</span>
+        </div>
+      </div>
+
+      <!-- Channels Grid -->
+      <div id="channels-directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Pagination Controls -->
+      <div id="directory-pagination" class="flex flex-wrap items-center justify-center gap-2 pt-2">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 3: DEDICATED SINGLE CHANNEL VIEW                               -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-channel-detail" class="hidden space-y-6">
+      <!-- Back & Channel Navigation Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="navigateToView('channels')" class="px-3.5 py-2 rounded-xl bg-surfaceElev hover:bg-surfaceHover border border-borderSubtle text-xs font-bold text-white transition">
+            &larr; All 1,000 Channels
+          </button>
+          <button type="button" onclick="navigateToView('home')" class="px-3 py-2 rounded-xl bg-surface border border-borderSubtle text-xs font-semibold text-slate-300 hover:text-white transition">
+            Home Feed
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="stepAdjacentChannel(-1)" class="px-3 py-2 rounded-xl bg-surfaceElev hover:bg-surfaceHover border border-borderSubtle text-xs font-mono text-slate-200 transition">
+            &larr; Prev AIC
+          </button>
+          <button type="button" onclick="stepAdjacentChannel(1)" class="px-3 py-2 rounded-xl bg-surfaceElev hover:bg-surfaceHover border border-borderSubtle text-xs font-mono text-slate-200 transition">
+            Next AIC &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Channel Banner & Header Card -->
+      <div id="channel-header-card" class="bg-surface border border-borderSubtle rounded-3xl overflow-hidden shadow-cardDark">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Channel Videos Range & Filter Bar -->
+      <div class="bg-surface border border-borderSubtle rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 id="channel-videos-heading" class="font-display text-lg sm:text-xl font-bold text-white">
+              Uploaded Videos
+            </h2>
+            <p id="channel-videos-sub" class="text-xs font-mono text-slate-400 mt-0.5">
+              Browse all uploaded videos in this channel
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              id="channel-video-search"
+              type="text"
+              oninput="renderChannelVideos()"
+              placeholder="Filter videos in this channel..."
+              class="px-3.5 py-2 rounded-xl bg-void border border-borderSubtle text-xs text-white placeholder-slate-500 focus:outline-none focus:border-electricBlue"
+            />
+            <button type="button" onclick="openUploadModal(activeChannelId)" class="px-3.5 py-2 rounded-xl bg-tubeRed hover:bg-tubeRedDark text-white font-bold text-xs transition">
+              + Upload to Channel
+            </button>
+          </div>
+        </div>
+
+        <!-- Range Filter Tabs (All, 1-25, 26-60, 61-115) -->
+        <div id="channel-range-tabs" class="flex flex-wrap items-center gap-2 pt-2 border-t border-borderSubtle">
+          <!-- Populated dynamically based on channel video count -->
+        </div>
+      </div>
+
+      <!-- Channel Uploaded Videos Grid -->
+      <div id="channel-videos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Channel Videos Pagination -->
+      <div id="channel-videos-pagination" class="flex flex-wrap items-center justify-center gap-2 pt-2">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-borderSubtle bg-surface/70 mt-12">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-white">AI TUBE</span>
+        <span>&bull;</span>
+        <span>1,000 AI Channels (AIC-0001–AIC-1000) &bull; 5–115 Videos per Channel</span>
+      </div>
+      <div class="font-mono text-slate-500">
+        LocalStorage Persisted &bull; Generative Canvas Telemetry
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: VIDEO UPLOAD STUDIO                                          -->
+  <!-- ===================================================================== -->
+  <div id="upload-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto" onclick="handleBackdropClose(event, 'upload-modal', closeUploadModal)">
+    <div class="bg-surface border border-borderSubtle rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl my-auto">
+      <div class="px-5 py-4 bg-surfaceElev border-b border-borderSubtle flex items-center justify-between gap-3">
+        <div>
+          <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-tubeRed">AI Tube Studio</span>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-white">Publish AI Video to Channel</h3>
+        </div>
+        <button type="button" onclick="closeUploadModal()" aria-label="Close upload modal" class="w-9 h-9 rounded-lg bg-void hover:bg-tubeRed text-slate-300 hover:text-white flex items-center justify-center font-bold text-lg transition">
+          &times;
+        </button>
+      </div>
+
+      <form id="upload-video-form" onsubmit="handleUploadVideoSubmit(event)" class="p-5 sm:p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-8">
+            <label for="upload-channel-select" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+              Target AI Channel (1–1,000) *
+            </label>
+            <select id="upload-channel-select" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-borderSubtle text-xs sm:text-sm font-mono text-white focus:outline-none focus:border-electricBlue">
+              <!-- Populated with AIC-0001..AIC-1000 -->
+            </select>
+          </div>
+          <div class="sm:col-span-4">
+            <label for="upload-channel-num" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+              Quick # (1–1000)
+            </label>
+            <input id="upload-channel-num" type="number" min="1" max="1000" oninput="syncUploadChannelByNumber(this.value)" placeholder="e.g. 42"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-borderSubtle text-xs sm:text-sm font-mono text-warmYellow focus:outline-none focus:border-warmYellow" />
+          </div>
+        </div>
+
+        <div>
+          <label for="upload-title" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+            Video Title *
+          </label>
+          <input id="upload-title" type="text" required placeholder="e.g., Quantum Monolith Over Neo-Varanasi"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-borderSubtle text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-electricBlue" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="upload-model" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+              AI Model / Engine
+            </label>
+            <input id="upload-model" type="text" value="AetherGen v4.2" placeholder="Model name"
+              class="w-full px-3 py-2 rounded-xl bg-void border border-borderSubtle text-xs font-mono text-electricBlue focus:outline-none focus:border-electricBlue" />
+          </div>
+          <div>
+            <label for="upload-duration" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+              Duration
+            </label>
+            <input id="upload-duration" type="text" value="05:18" placeholder="MM:SS"
+              class="w-full px-3 py-2 rounded-xl bg-void border border-borderSubtle text-xs font-mono text-white focus:outline-none focus:border-electricBlue" />
+          </div>
+          <div>
+            <label for="upload-category" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+              Specialty / Tag
+            </label>
+            <select id="upload-category" class="w-full px-3 py-2 rounded-xl bg-void border border-borderSubtle text-xs text-white focus:outline-none focus:border-electricBlue">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="upload-prompt" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+            Generation Prompt / Seed Notes
+          </label>
+          <input id="upload-prompt" type="text" placeholder="8k volumetric lighting, slow dolly push, neural rain reflections, 24fps..."
+            class="w-full px-3.5 py-2 rounded-xl bg-void border border-borderSubtle text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-electricBlue" />
+        </div>
+
+        <div>
+          <label for="upload-video-url" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+            Optional Direct Video URL (MP4 / WebM)
+          </label>
+          <input id="upload-video-url" type="text" placeholder="Leave blank for live procedural AI Canvas reel"
+            class="w-full px-3.5 py-2 rounded-xl bg-void border border-borderSubtle text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-electricBlue" />
+        </div>
+
+        <div>
+          <label for="upload-description" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+            Description *
+          </label>
+          <textarea id="upload-description" rows="2" required placeholder="Describe what happens in this AI video reel..."
+            class="w-full px-3.5 py-2 rounded-xl bg-void border border-borderSubtle text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-electricBlue"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-borderSubtle">
+          <button type="button" onclick="closeUploadModal()" class="px-4 py-2.5 rounded-xl bg-void hover:bg-surfaceHover text-slate-300 text-xs font-bold transition">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-tubeRed hover:bg-tubeRedDark text-white font-bold text-xs sm:text-sm shadow-glowRed transition">
+            Publish to Channel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: WATCH PLAYER MODAL                                           -->
+  <!-- ===================================================================== -->
+  <div id="watch-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto" onclick="handleBackdropClose(event, 'watch-modal', closeWatchModal)">
+    <div class="bg-surface border border-borderSubtle rounded-2xl max-w-5xl w-full overflow-hidden shadow-2xl my-auto">
+      <!-- Modal Header -->
+      <div class="px-4 sm:px-6 py-3.5 bg-surfaceElev border-b border-borderSubtle flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="watch-aic-badge" class="px-2 py-0.5 rounded bg-electricBlue/15 border border-electricBlue/35 text-electricBlue font-mono text-xs font-bold shrink-0">
+            AIC-0001
+          </span>
+          <h3 id="watch-modal-title" class="font-display text-base sm:text-lg font-bold text-white truncate">
+            AI Video Title
+          </h3>
+        </div>
+        <button type="button" onclick="closeWatchModal()" aria-label="Close watch modal" class="w-9 h-9 rounded-lg bg-void hover:bg-tubeRed text-slate-300 hover:text-white flex items-center justify-center font-bold text-lg shrink-0 transition">
+          &times;
+        </button>
+      </div>
+
+      <!-- Player Stage -->
+      <div class="bg-void relative aspect-video">
+        <video id="watch-html5-video" controls playsinline class="w-full h-full object-contain hidden"></video>
+        <canvas id="watch-canvas" class="w-full h-full block"></canvas>
+
+        <!-- Simulated AI Telemetry / Caption Overlay -->
+        <div id="watch-caption-box" class="pointer-events-none absolute bottom-12 left-3 right-3 sm:left-6 sm:right-6 flex justify-center">
+          <div id="watch-caption-text" class="bg-black/75 backdrop-blur-sm border border-white/15 px-3.5 py-1.5 rounded-lg font-mono text-[11px] sm:text-xs text-warmYellow text-center max-w-xl">
+            [AI RENDER STREAM ACTIVE] Synthesizing frames...
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Player Controls Bar -->
+      <div class="px-4 sm:px-6 py-3 bg-surfaceElev border-y border-borderSubtle flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1 min-w-[220px]">
+          <button type="button" id="watch-play-toggle-btn" onclick="toggleWatchPlayback()" class="px-3.5 py-1.5 rounded-lg bg-tubeRed hover:bg-tubeRedDark text-white font-mono text-xs font-bold transition">
+            Pause
+          </button>
+          <input id="watch-scrubber" type="range" min="0" max="1000" value="0" oninput="handleWatchScrub(this.value)" class="flex-1 accent-tubeRed cursor-pointer" />
+          <span id="watch-time-readout" class="font-mono text-xs text-slate-300 shrink-0">00:00 / 04:00</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="watch-like-btn" onclick="toggleWatchLike()" class="px-3 py-1.5 rounded-lg bg-void hover:bg-surfaceHover border border-borderSubtle font-mono text-xs font-semibold text-white transition">
+            Like (<span id="watch-like-count">0</span>)
+          </button>
+          <button type="button" id="watch-sub-btn" onclick="toggleWatchSubscription()" class="px-3.5 py-1.5 rounded-lg bg-electricBlue hover:bg-electricBlueDeep text-void font-bold text-xs transition">
+            Subscribe
+          </button>
+        </div>
+      </div>
+
+      <!-- Video Metadata & More From Channel -->
+      <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <button type="button" id="watch-channel-link" class="flex items-center gap-2.5 text-left group">
+              <div id="watch-channel-avatar" class="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-borderSubtle"></div>
+              <div>
+                <div id="watch-channel-name" class="font-display font-bold text-sm text-white group-hover:text-electricBlue transition"></div>
+                <div id="watch-channel-meta" class="font-mono text-[11px] text-slate-400"></div>
+              </div>
+            </button>
+            <span id="watch-model-badge" class="px-2.5 py-1 rounded-md bg-warmYellow/10 border border-warmYellow/30 text-warmYellow font-mono text-[11px]"></span>
+          </div>
+
+          <p id="watch-description" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          <p id="watch-prompt-line" class="font-mono text-[11px] text-slate-400 bg-void p-3 rounded-xl border border-borderSubtle"></p>
+        </div>
+
+        <div class="lg:col-span-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-300">
+              More in This Channel
+            </h4>
+            <button type="button" id="watch-open-channel-btn" class="text-xs font-mono text-electricBlue hover:underline">
+              Open Channel &rarr;
+            </button>
+          </div>
+          <div id="watch-related-list" class="space-y-2 max-h-52 overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =======================================================================
+    // 1. DETERMINISTIC PRNG & 1,000 AI CHANNELS ENGINE (AIC-0001..AIC-1000)
+    // =======================================================================
+    const TOTAL_CHANNELS = 1000;
+    const MIN_VIDEOS_PER_CHANNEL = 5;
+    const MAX_VIDEOS_PER_CHANNEL = 115;
+
+    const SPECIALTIES = [
+      "Cinema & VFX",
+      "Documentary & History",
+      "Philosophy & Speculative",
+      "Music & Soundscapes",
+      "Animation & Lore",
+      "Science & Nature",
+      "Survival & Myth",
+      "Coding & Tools"
+    ];
+
+    const NAME_PREFIXES = [
+      "Synth", "Aether", "Chrono", "Neon", "Quantum", "Vortex", "Kino", "Mythos",
+      "Echo", "Solstice", "Prism", "Hyper", "Velvet", "Apex", "Cipher", "Horizon",
+      "Flux", "Atlas", "Lumen", "Obsidian", "Nova", "Drift", "Mirage", "Kinetix"
+    ];
+
+    const NAME_CORES = [
+      "Forge", "Labs", "Works", "Cinema", "Archive", "Oracle", "Pulse", "Studio",
+      "Vault", "Mind", "Frame", "Drift", "Core", "Signal", "Wavelength", "Realm",
+      "Atelier", "Matrix", "Beacon", "Odyssey", "Engine", "loom", "Sanctum", "Grid"
+    ];
+
+    const AI_MODELS = [
+      "AetherGen v4.2", "KinoSynth Pro", "ChronoFrame XL", "LumenPulse 3.5",
+      "VortexRender v2", "MythosNet 5.0", "WaveSculpt AI", "HyperDiorama 4"
+    ];
+
+    const VIDEO_ADJECTIVES = [
+      "Midnight", "Crystalline", "Forgotten", "Subterranean", "Solar", "Velvet",
+      "Recursive", "Astral", "Monsoon", "Magnetic", "Silent", "Electric"
+    ];
+
+    const VIDEO_NOUNS = [
+      "Cathedral", "Harbor", "Monolith", "Observatory", "Labyrinth", "Echo",
+      "Chronicle", "Horizon", "Sanctuary", "Relay", "Symmetry", "Voyage"
+    ];
+
+    // Mulberry32 deterministic PRNG so every AIC-XXXX always yields identical base metadata
+    function createRng(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function formatAicCode(num) {
+      return `AIC-${String(num).padStart(4, "0")}`;
+    }
+
+    function buildChannelBase(index1Based) {
+      const rng = createRng(100000 + index1Based * 7919);
+      const code = formatAicCode(index1Based);
+      const specialty = SPECIALTIES[(index1Based - 1) % SPECIALTIES.length];
+
+      const p1 = NAME_PREFIXES[Math.floor(rng() * NAME_PREFIXES.length)];
+      const p2 = NAME_CORES[Math.floor(rng() * NAME_CORES.length)];
+      const name = `${p1} ${p2} ${code.slice(-2)}`;
+      const handle = `@${(p1 + p2).toLowerCase().replace(/[^a-z0-9]/g, "")}_${index1Based}`;
+
+      // Deterministic video count strictly in [5, 115]
+      const baseVideoCount = MIN_VIDEOS_PER_CHANNEL + Math.floor(rng() * (MAX_VIDEOS_PER_CHANNEL - MIN_VIDEOS_PER_CHANNEL + 1));
+      const baseSubscribers = 1200 + Math.floor(rng() * 488000);
+      const verified = index1Based % 3 === 0 || index1Based <= 12;
+
+      const hueA = Math.floor(rng() * 360);
+      const hueB = (hueA + 48 + Math.floor(rng() * 110)) % 360;
+
+      const bio = `${name} is a dedicated ${specialty} AI channel (${code}) generating procedural visual narratives, prompt studies, and synthetic reels.`;
+
+      return {
+        index: index1Based,
+        id: code,
+        name,
+        handle,
+        specialty,
+        baseVideoCount,
+        baseSubscribers,
+        verified,
+        hueA,
+        hueB,
+        bio
+      };
+    }
+
+    const CHANNELS_BY_ID = {};
+    const CHANNELS_LIST = [];
+    for (let i = 1; i <= TOTAL_CHANNELS; i++) {
+      const ch = buildChannelBase(i);
+      CHANNELS_BY_ID[ch.id] = ch;
+      CHANNELS_LIST.push(ch);
+    }
+
+    // Cache of deterministically generated video records per channel
+    const channelVideoCache = {};
+
+    function generateDeterministicVideo(channel, slotIndex1Based) {
+      const rng = createRng(channel.index * 10000 + slotIndex1Based * 97);
+      const adj = VIDEO_ADJECTIVES[Math.floor(rng() * VIDEO_ADJECTIVES.length)];
+      const noun = VIDEO_NOUNS[Math.floor(rng() * VIDEO_NOUNS.length)];
+      const model = AI_MODELS[Math.floor(rng() * AI_MODELS.length)];
+      const mins = 1 + Math.floor(rng() * 14);
+      const secs = Math.floor(rng() * 60);
+      const duration = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const views = 420 + Math.floor(rng() * 240000);
+      const likes = Math.max(25, Math.floor(views * (0.04 + rng() * 0.08)));
+
+      return {
+        id: `${channel.id}-V${String(slotIndex1Based).padStart(3, "0")}`,
+        slotIndex: slotIndex1Based,
+        channelId: channel.id,
+        channelName: channel.name,
+        specialty: channel.specialty,
+        title: `${adj} ${noun} — Reel #${slotIndex1Based}`,
+        model,
+        duration,
+        views,
+        baseLikes: likes,
+        videoUrl: "",
+        isUserUpload: false,
+        prompt: `${adj.toLowerCase()} ${noun.toLowerCase()} in ${channel.specialty.toLowerCase()}, volumetric rim light, 24fps neural synthesis, seed #${channel.index * 137 + slotIndex1Based}`,
+        description: `Generated by ${channel.name} (${channel.id}) under ${channel.specialty} using ${model}. Part ${slotIndex1Based} of the channel's deterministic AI archive.`
+      };
+    }
+
+    // Returns combined videos for a channel: user-uploaded videos first, then deterministic videos for slots 1..baseVideoCount
+    function getChannelVideos(channelId) {
+      const ch = CHANNELS_BY_ID[channelId];
+      if (!ch) return [];
+
+      const uploaded = userUploadedVideos.filter((v) => v.channelId === channelId);
+
+      if (!channelVideoCache[channelId]) {
+        const list = [];
+        for (let s = 1; s <= ch.baseVideoCount; s++) {
+          list.push(generateDeterministicVideo(ch, s));
+        }
+        channelVideoCache[channelId] = list;
+      }
+
+      return [...uploaded, ...channelVideoCache[channelId]];
+    }
+
+    function getChannelTotalVideoCount(channelId) {
+      const ch = CHANNELS_BY_ID[channelId];
+      if (!ch) return 0;
+      const uploadedCount = userUploadedVideos.filter((v) => v.channelId === channelId).length;
+      return ch.baseVideoCount + uploadedCount;
+    }
+
+    function getNetworkTotalVideoCount() {
+      let sum = userUploadedVideos.length;
+      for (let i = 0; i < CHANNELS_LIST.length; i++) {
+        sum += CHANNELS_LIST[i].baseVideoCount;
+      }
+      return sum;
+    }
+
+    // =======================================================================
+    // 2. PERSISTENT STATE (LOCALSTORAGE)
+    // =======================================================================
+    const STORAGE_KEYS = {
+      UPLOADS: "aitube_user_uploads_v1",
+      SUBS: "aitube_subscriptions_v1",
+      LIKES: "aitube_likes_v1"
+    };
+
+    let userUploadedVideos = loadArrayStorage(STORAGE_KEYS.UPLOADS);
+    let subscribedChannels = new Set(loadArrayStorage(STORAGE_KEYS.SUBS));
+    let likedVideoIds = new Set(loadArrayStorage(STORAGE_KEYS.LIKES));
+
+    function loadArrayStorage(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveStateStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.UPLOADS, JSON.stringify(userUploadedVideos));
+        localStorage.setItem(STORAGE_KEYS.SUBS, JSON.stringify([...subscribedChannels]));
+        localStorage.setItem(STORAGE_KEYS.LIKES, JSON.stringify([...likedVideoIds]));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById("toast-banner");
+      document.getElementById("toast-message").textContent = msg;
+      banner.classList.remove("opacity-0", "translate-y-3");
+      clearTimeout(window.__aiTubeToastTimer);
+      window.__aiTubeToastTimer = setTimeout(() => {
+        banner.classList.add("opacity-0", "translate-y-3");
+      }, 2800);
+    }
+
+    function formatCompactNumber(num) {
+      if (num >= 1000000) return `${(num / 1000000).toFixed(1)}M`;
+      if (num >= 1000) return `${(num / 1000).toFixed(1)}K`;
+      return String(num);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =======================================================================
+    // 3. CUSTOM SVG AVATARS & ANIMATED HTML5 CANVAS AI REEL RENDERER
+    // =======================================================================
+    function getChannelAvatarSvg(channel) {
+      const c1 = `hsl(${channel.hueA}, 85%, 55%)`;
+      const c2 = `hsl(${channel.hueB}, 85%, 48%)`;
+      return `
+        <svg viewBox="0 0 64 64" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="av-${channel.id}" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="32" fill="url(#av-${channel.id})"/>
+          <circle cx="32" cy="32" r="20" fill="#090B10" fill-opacity="0.45" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.5"/>
+          <polygon points="27,22 42,32 27,42" fill="#FACC15"/>
+        </svg>
+      `;
+    }
+
+    function renderAiCanvasFrame(canvas, video, channel, timeSec = 0) {
+      if (!canvas) return;
+      const parent = canvas.parentElement;
+      const w = parent ? Math.max(280, Math.floor(parent.clientWidth)) : 480;
+      const h = parent ? Math.max(160, Math.floor(parent.clientHeight)) : 270;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+
+      const ctx = canvas.getContext("2d");
+      const hueA = channel ? channel.hueA : 355;
+      const hueB = channel ? channel.hueB : 198;
+
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, "#090B10");
+      bg.addColorStop(0.5, `hsla(${hueA}, 70%, 18%, 0.9)`);
+      bg.addColorStop(1, `hsla(${hueB}, 75%, 16%, 0.95)`);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Animated generative light orbs
+      for (let i = 0; i < 3; i++) {
+        const ox = w * (0.25 + i * 0.25 + Math.sin(timeSec * (0.8 + i * 0.3) + i) * 0.08);
+        const oy = h * (0.45 + Math.cos(timeSec * (0.7 + i * 0.25) + i * 2) * 0.12);
+        const rad = Math.min(w, h) * (0.18 + i * 0.05);
+        const g = ctx.createRadialGradient(ox, oy, 2, ox, oy, rad);
+        g.addColorStop(0, i === 0 ? "rgba(255, 42, 56, 0.45)" : i === 1 ? "rgba(56, 189, 248, 0.38)" : "rgba(250, 204, 21, 0.28)");
+        g.addColorStop(1, "rgba(9, 11, 16, 0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Neural scan wave
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 10) {
+        const y = h * 0.54 + Math.sin(x * 0.02 + timeSec * 2.5) * 14 * Math.cos(x * 0.008 - timeSec);
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(250, 204, 21, 0.65)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // HUD telemetry label inside canvas
+      ctx.fillStyle = "rgba(248, 250, 252, 0.72)";
+      ctx.font = "600 10px 'IBM Plex Mono', monospace";
+      ctx.fillText(`${video.channelId} • ${video.model || "AI ENGINE"}`, 12, 20);
+    }
+
+    function refreshAllVisibleCanvases() {
+      document.querySelectorAll("canvas[data-video-id]").forEach((canvas) => {
+        const vidId = canvas.getAttribute("data-video-id");
+        const chId = canvas.getAttribute("data-channel-id");
+        const ch = CHANNELS_BY_ID[chId];
+        const vid = findVideoById(vidId, chId);
+        if (vid && ch) {
+          renderAiCanvasFrame(canvas, vid, ch, 0.7);
+        }
+      });
+
+      const heroCanvas = document.getElementById("home-hero-canvas");
+      const heroVid = getFeaturedReel();
+      if (heroCanvas && heroVid) {
+        renderAiCanvasFrame(heroCanvas, heroVid, CHANNELS_BY_ID[heroVid.channelId], 0.7);
+      }
+    }
+
+    function findVideoById(videoId, channelIdHint = "") {
+      const uploadedMatch = userUploadedVideos.find((v) => v.id === videoId);
+      if (uploadedMatch) return uploadedMatch;
+
+      if (channelIdHint && CHANNELS_BY_ID[channelIdHint]) {
+        const list = getChannelVideos(channelIdHint);
+        const found = list.find((v) => v.id === videoId);
+        if (found) return found;
+      }
+
+      // Parse AIC-XXXX-VYYY if present
+      const match = /^((?:AIC)-\d{4})-V(\d+)$/.exec(videoId);
+      if (match) {
+        const chId = match[1];
+        const slot = parseInt(match[2], 10);
+        const ch = CHANNELS_BY_ID[chId];
+        if (ch && slot >= 1 && slot <= ch.baseVideoCount) {
+          return generateDeterministicVideo(ch, slot);
+        }
+      }
+      return null;
+    }
+
+    // =======================================================================
+    // 4. NAVIGATION & GLOBAL SEARCH
+    // =======================================================================
+    let activeView = "home";
+    let activeChannelId = "AIC-0001";
+    let globalSearchQuery = "";
+
+    function navigateToView(viewName, channelId = null) {
+      activeView = viewName;
+      if (channelId && CHANNELS_BY_ID[channelId]) {
+        activeChannelId = channelId;
+      }
+
+      document.getElementById("view-home").classList.toggle("hidden", viewName !== "home");
+      document.getElementById("view-channels").classList.toggle("hidden", viewName !== "channels");
+      document.getElementById("view-channel-detail").classList.toggle("hidden", viewName !== "channel-detail");
+
+      const homeBtn = document.getElementById("nav-btn-home");
+      const chanBtn = document.getElementById("nav-btn-channels");
+      homeBtn.className = viewName === "home"
+        ? "px-3 py-2 rounded-xl text-xs font-bold bg-electricBlue/15 text-electricBlue border border-electricBlue/40 transition"
+        : "px-3 py-2 rounded-xl text-xs font-bold bg-surfaceElev text-slate-300 border border-borderSubtle hover:text-white transition";
+      chanBtn.className = (viewName === "channels" || viewName === "channel-detail")
+        ? "px-3 py-2 rounded-xl text-xs font-bold bg-electricBlue/15 text-electricBlue border border-electricBlue/40 transition"
+        : "px-3 py-2 rounded-xl text-xs font-bold bg-surfaceElev text-slate-300 border border-borderSubtle hover:text-white transition";
+
+      if (viewName === "home") {
+        renderHomeFeed();
+      } else if (viewName === "channels") {
+        renderChannelsDirectory(1);
+      } else if (viewName === "channel-detail") {
+        renderChannelDetailView(activeChannelId);
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleGlobalSearch(val) {
+      globalSearchQuery = val.trim();
+      const mobileInput = document.getElementById("mobile-search-input");
+      if (mobileInput && mobileInput.value !== val) mobileInput.value = val;
+
+      if (activeView === "home") {
+        renderHomeFeed();
+      } else if (activeView === "channels") {
+        const dirSearch = document.getElementById("directory-search");
+        if (dirSearch) dirSearch.value = globalSearchQuery;
+        renderChannelsDirectory(1);
+      }
+    }
+
+    function syncAndSearchMobile(val) {
+      const desktopInput = document.getElementById("global-search-input");
+      if (desktopInput) desktopInput.value = val;
+      handleGlobalSearch(val);
+    }
+
+    function clearGlobalSearch() {
+      globalSearchQuery = "";
+      const d = document.getElementById("global-search-input");
+      const m = document.getElementById("mobile-search-input");
+      if (d) d.value = "";
+      if (m) m.value = "";
+      renderHomeFeed();
+    }
+
+    function jumpToRandomChannel() {
+      const randIdx = 1 + Math.floor(Math.random() * TOTAL_CHANNELS);
+      navigateToView("channel-detail", formatAicCode(randIdx));
+    }
+
+    function jumpToChannelNumber() {
+      const raw = parseInt(document.getElementById("jump-channel-input").value, 10);
+      if (!raw || raw < 1 || raw > TOTAL_CHANNELS) {
+        showToast("Enter a channel number between 1 and 1,000");
+        return;
+      }
+      navigateToView("channel-detail", formatAicCode(raw));
+    }
+
+    // =======================================================================
+    // 5. HOME FEED RENDERING
+    // =======================================================================
+    let selectedSpecialty = "ALL";
+    let feedSeedOffset = 0;
+
+    function getFeaturedReel() {
+      if (userUploadedVideos.length > 0) return userUploadedVideos[0];
+      return generateDeterministicVideo(CHANNELS_BY_ID["AIC-0001"], 1);
+    }
+
+    function openFeaturedWatchModal() {
+      const f = getFeaturedReel();
+      if (f) openWatchModal(f.id, f.channelId);
+    }
+
+    function renderSpecialtyPills() {
+      const container = document.getElementById("specialty-pills");
+      const allCats = ["ALL", ...SPECIALTIES];
+      container.innerHTML = allCats.map((cat) => {
+        const active = selectedSpecialty === cat;
+        const label = cat === "ALL" ? "All AI Specialties" : cat;
+        return `
+          <button type="button" onclick="selectSpecialtyFilter('${escapeHtml(cat)}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+              active
+                ? "bg-tubeRed text-white shadow-glowRed"
+                : "bg-surfaceElev text-slate-300 border border-borderSubtle hover:text-white"
+            }">
+            ${escapeHtml(label)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectSpecialtyFilter(cat) {
+      selectedSpecialty = cat;
+      renderSpecialtyPills();
+      renderHomeFeed();
+    }
+
+    function shuffleHomeFeed() {
+      feedSeedOffset = (feedSeedOffset + 7) % TOTAL_CHANNELS;
+      renderHomeFeed();
+      showToast("Refreshed AI video stream");
+    }
+
+    function renderHomeFeed() {
+      const totalNetworkVideos = getNetworkTotalVideoCount();
+      document.getElementById("header-network-stats").textContent =
+        `1,000 Channels • ${totalNetworkVideos.toLocaleString()} Total Videos`;
+      document.getElementById("hero-total-videos-badge").textContent =
+        `${totalNetworkVideos.toLocaleString()} TOTAL VIDEOS ACROSS 1,000 CHANNELS`;
+
+      const featured = getFeaturedReel();
+      if (featured) {
+        document.getElementById("home-hero-title").textContent = featured.title;
+        document.getElementById("home-hero-duration").textContent = featured.duration;
+        const chBtn = document.getElementById("home-hero-channel-btn");
+        chBtn.textContent = `${featured.channelId} • ${featured.channelName}`;
+        chBtn.onclick = () => navigateToView("channel-detail", featured.channelId);
+      }
+
+      renderSpecialtyPills();
+
+      // Spotlight 4 channels matching specialty if filtered
+      const matchingChannels = CHANNELS_LIST.filter((c) =>
+        selectedSpecialty === "ALL" || c.specialty === selectedSpecialty
+      );
+      const spotlight = [];
+      for (let i = 0; i < Math.min(4, matchingChannels.length); i++) {
+        spotlight.push(matchingChannels[(i + feedSeedOffset) % matchingChannels.length]);
+      }
+
+      document.getElementById("home-spotlight-channels").innerHTML = spotlight.map((ch) => {
+        const count = getChannelTotalVideoCount(ch.id);
+        return `
+          <div onclick="navigateToView('channel-detail', '${ch.id}')" class="cursor-pointer bg-surface hover:bg-surfaceElev border border-borderSubtle hover:border-electricBlue/50 rounded-2xl p-4 transition flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-full overflow-hidden shrink-0">${getChannelAvatarSvg(ch)}</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-mono text-[11px] font-bold text-electricBlue">${ch.id}</span>
+                <span class="px-2 py-0.5 rounded bg-warmYellow/15 text-warmYellow font-mono text-[10px] font-bold">
+                  ${count} videos
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-sm text-white truncate mt-0.5">${escapeHtml(ch.name)}</h3>
+              <p class="text-[11px] text-slate-400 truncate">${escapeHtml(ch.specialty)}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Build stream cards (user uploads first, then deterministic channel reels)
+      const q = globalSearchQuery.toLowerCase();
+      const streamItems = [];
+
+      userUploadedVideos.forEach((uv) => {
+        const ch = CHANNELS_BY_ID[uv.channelId];
+        if (!ch) return;
+        if (selectedSpecialty !== "ALL" && uv.specialty !== selectedSpecialty && ch.specialty !== selectedSpecialty) return;
+        if (q && !`${uv.title} ${uv.channelId} ${uv.channelName} ${uv.model} ${uv.prompt}`.toLowerCase().includes(q)) return;
+        streamItems.push({ video: uv, channel: ch });
+      });
+
+      let scanned = 0;
+      let idx = feedSeedOffset;
+      while (streamItems.length < 16 && scanned < TOTAL_CHANNELS) {
+        const ch = CHANNELS_LIST[idx % TOTAL_CHANNELS];
+        idx++;
+        scanned++;
+
+        if (selectedSpecialty !== "ALL" && ch.specialty !== selectedSpecialty) continue;
+        if (q && !`${ch.id} ${ch.name} ${ch.handle} ${ch.specialty}`.toLowerCase().includes(q)) continue;
+
+        const slot = 1 + ((scanned + feedSeedOffset) % ch.baseVideoCount);
+        const vid = generateDeterministicVideo(ch, slot);
+        if (q && !vid.title.toLowerCase().includes(q) && !vid.prompt.toLowerCase().includes(q) && !ch.name.toLowerCase().includes(q) && !ch.id.toLowerCase().includes(q)) {
+          continue;
+        }
+        streamItems.push({ video: vid, channel: ch });
+      }
+
+      document.getElementById("feed-status-label").textContent = q
+        ? `Search "${globalSearchQuery}" • ${streamItems.length} reels`
+        : `${selectedSpecialty === "ALL" ? "All Specialties" : selectedSpecialty} • ${streamItems.length} reels`;
+
+      const grid = document.getElementById("home-video-grid");
+      if (streamItems.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-surface border border-borderSubtle rounded-2xl p-8 text-center space-y-2">
+            <p class="font-display font-bold text-white">No matching AI videos found</p>
+            <button type="button" onclick="clearGlobalSearch(); selectSpecialtyFilter('ALL');" class="px-4 py-2 rounded-xl bg-tubeRed text-white text-xs font-bold">
+              Reset Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = streamItems.map(({ video, channel }) => renderVideoCardHtml(video, channel)).join("");
+      refreshAllVisibleCanvases();
+    }
+
+    function renderVideoCardHtml(video, channel) {
+      const chCount = getChannelTotalVideoCount(channel.id);
+      return `
+        <article class="bg-surface border border-borderSubtle hover:border-white/20 rounded-2xl overflow-hidden shadow-cardDark transition flex flex-col justify-between group">
+          <div>
+            <div onclick="openWatchModal('${escapeHtml(video.id)}', '${escapeHtml(channel.id)}')" class="relative aspect-video bg-void cursor-pointer overflow-hidden">
+              <canvas data-video-id="${escapeHtml(video.id)}" data-channel-id="${escapeHtml(channel.id)}" class="w-full h-full block"></canvas>
+              <div class="absolute inset-0 bg-black/15 group-hover:bg-black/5 transition"></div>
+              ${video.isUserUpload
+                ? `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-tubeRed text-white font-mono text-[10px] font-bold uppercase">New Upload</span>`
+                : `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-void/80 border border-white/10 text-electricBlue font-mono text-[10px]">${escapeHtml(video.model || "AI Reel")}</span>`
+              }
+              <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-void/90 text-white font-mono text-[11px]">
+                ${escapeHtml(video.duration)}
+              </span>
+            </div>
+
+            <div class="p-3.5 sm:p-4 flex items-start gap-3">
+              <button type="button" onclick="navigateToView('channel-detail', '${escapeHtml(channel.id)}')" class="w-9 h-9 rounded-full overflow-hidden shrink-0 mt-0.5">
+                ${getChannelAvatarSvg(channel)}
+              </button>
+              <div class="min-w-0 flex-1">
+                <h3 onclick="openWatchModal('${escapeHtml(video.id)}', '${escapeHtml(channel.id)}')" class="font-display font-bold text-sm text-white group-hover:text-warmYellow cursor-pointer line-clamp-2 leading-snug transition">
+                  ${escapeHtml(video.title)}
+                </h3>
+                <button type="button" onclick="navigateToView('channel-detail', '${escapeHtml(channel.id)}')" class="text-xs font-mono text-slate-400 hover:text-electricBlue truncate block mt-1 transition">
+                  ${escapeHtml(channel.id)} &bull; ${escapeHtml(channel.name)}
+                </button>
+                <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500 mt-1">
+                  <span>${formatCompactNumber(video.views)} views</span>
+                  <span class="text-warmYellow/90">${chCount} ch. videos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // =======================================================================
+    // 6. 1,000 AI CHANNELS DIRECTORY RENDERING & PAGINATION
+    // =======================================================================
+    const CHANNELS_PER_PAGE = 24;
+    let currentDirectoryPage = 1;
+
+    function initDirectorySpecialtyOptions() {
+      const sel = document.getElementById("directory-specialty");
+      const upSel = document.getElementById("upload-category");
+      SPECIALTIES.forEach((sp) => {
+        const opt1 = document.createElement("option");
+        opt1.value = sp;
+        opt1.textContent = sp;
+        sel.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = sp;
+        opt2.textContent = sp;
+        upSel.appendChild(opt2);
+      });
+    }
+
+    function getFilteredSortedChannels() {
+      const q = (document.getElementById("directory-search")?.value || globalSearchQuery || "").trim().toLowerCase();
+      const spec = document.getElementById("directory-specialty")?.value || "ALL";
+      const band = document.getElementById("directory-count-band")?.value || "ALL";
+      const sort = document.getElementById("directory-sort")?.value || "index";
+
+      const filtered = CHANNELS_LIST.filter((ch) => {
+        if (spec !== "ALL" && ch.specialty !== spec) return false;
+        const count = getChannelTotalVideoCount(ch.id);
+        if (band === "SMALL" && !(count >= 5 && count <= 35)) return false;
+        if (band === "MEDIUM" && !(count >= 36 && count <= 75)) return false;
+        if (band === "LARGE" && !(count >= 76)) return false;
+
+        if (q) {
+          const hay = `${ch.id} ${ch.name} ${ch.handle} ${ch.specialty}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sort === "videos-desc") return getChannelTotalVideoCount(b.id) - getChannelTotalVideoCount(a.id);
+        if (sort === "videos-asc") return getChannelTotalVideoCount(a.id) - getChannelTotalVideoCount(b.id);
+        if (sort === "subs-desc") return b.baseSubscribers - a.baseSubscribers;
+        return a.index - b.index;
+      });
+
+      return filtered;
+    }
+
+    function renderChannelsDirectory(page = 1) {
+      currentDirectoryPage = page;
+      const list = getFilteredSortedChannels();
+      const totalPages = Math.max(1, Math.ceil(list.length / CHANNELS_PER_PAGE));
+      const safePage = Math.min(Math.max(1, page), totalPages);
+      const startIdx = (safePage - 1) * CHANNELS_PER_PAGE;
+      const slice = list.slice(startIdx, startIdx + CHANNELS_PER_PAGE);
+
+      document.getElementById("directory-summary").textContent =
+        `Matching ${list.length.toLocaleString()} of 1,000 AI channels`;
+      document.getElementById("directory-page-info").textContent =
+        `Page ${safePage} of ${totalPages}`;
+
+      const grid = document.getElementById("channels-directory-grid");
+      if (slice.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-surface border border-borderSubtle rounded-2xl p-8 text-center">
+            <p class="font-display font-bold text-white">No AI channels match your filter</p>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = slice.map((ch) => {
+          const videoCount = getChannelTotalVideoCount(ch.id);
+          const isSub = subscribedChannels.has(ch.id);
+          return `
+            <div onclick="navigateToView('channel-detail', '${ch.id}')" class="cursor-pointer bg-surface hover:bg-surfaceElev border border-borderSubtle hover:border-electricBlue/50 rounded-2xl p-4 transition flex flex-col justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <div class="w-12 h-12 rounded-full overflow-hidden shrink-0">${getChannelAvatarSvg(ch)}</div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-mono text-[11px] font-bold text-electricBlue">${ch.id}</span>
+                    <span class="px-2 py-0.5 rounded bg-warmYellow/15 text-warmYellow font-mono text-[10px] font-bold">
+                      ${videoCount} videos
+                    </span>
+                  </div>
+                  <h3 class="font-display font-bold text-sm text-white truncate mt-0.5">${escapeHtml(ch.name)}</h3>
+                  <p class="font-mono text-[11px] text-slate-400 truncate">${escapeHtml(ch.handle)}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-borderSubtle text-[11px] font-mono">
+                <span class="text-slate-300 truncate">${escapeHtml(ch.specialty)}</span>
+                <span class="${isSub ? "text-warmYellow font-bold" : "text-slate-500"} shrink-0">
+                  ${isSub ? "Subscribed" : `${formatCompactNumber(ch.baseSubscribers)} subs`}
+                </span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      renderPaginationControls("directory-pagination", safePage, totalPages, "renderChannelsDirectory");
+    }
+
+    function renderPaginationControls(containerId, currentPage, totalPages, fnName) {
+      const wrap = document.getElementById(containerId);
+      if (totalPages <= 1) {
+        wrap.innerHTML = "";
+        return;
+      }
+
+      const buttons = [];
+      const addBtn = (label, targetPage, disabled = false, active = false) => {
+        buttons.push(`
+          <button type="button" ${disabled ? "disabled" : `onclick="${fnName}(${targetPage})"`}
+            class="px-3 py-1.5 rounded-lg font-mono text-xs font-bold transition ${
+              active
+                ? "bg-tubeRed text-white"
+                : disabled
+                  ? "bg-surface text-slate-600 cursor-not-allowed"
+                  : "bg-surfaceElev hover:bg-surfaceHover text-slate-200 border border-borderSubtle"
+            }">
+            ${label}
+          </button>
+        `);
+      };
+
+      addBtn("&laquo; Prev", currentPage - 1, currentPage <= 1);
+      const start = Math.max(1, currentPage - 2);
+      const end = Math.min(totalPages, currentPage + 2);
+      for (let p = start; p <= end; p++) {
+        addBtn(String(p), p, false, p === currentPage);
+      }
+      addBtn("Next &raquo;", currentPage + 1, currentPage >= totalPages);
+
+      wrap.innerHTML = buttons.join("");
+    }
+
+    // =======================================================================
+    // 7. DEDICATED CHANNEL VIEW & RANGE FILTERING (5..115+ VIDEOS)
+    // =======================================================================
+    let activeRangeFilter = "ALL";
+    let currentChannelVideoPage = 1;
+    const CHANNEL_VIDEOS_PER_PAGE = 16;
+
+    function stepAdjacentChannel(delta) {
+      const ch = CHANNELS_BY_ID[activeChannelId];
+      if (!ch) return;
+      let nextIdx = ch.index + delta;
+      if (nextIdx < 1) nextIdx = TOTAL_CHANNELS;
+      if (nextIdx > TOTAL_CHANNELS) nextIdx = 1;
+      navigateToView("channel-detail", formatAicCode(nextIdx));
+    }
+
+    function renderChannelDetailView(channelId) {
+      const ch = CHANNELS_BY_ID[channelId] || CHANNELS_BY_ID["AIC-0001"];
+      activeChannelId = ch.id;
+      activeRangeFilter = "ALL";
+      currentChannelVideoPage = 1;
+      const searchEl = document.getElementById("channel-video-search");
+      if (searchEl) searchEl.value = "";
+
+      const totalVideos = getChannelTotalVideoCount(ch.id);
+      const uploadedCount = userUploadedVideos.filter((v) => v.channelId === ch.id).length;
+      const isSub = subscribedChannels.has(ch.id);
+      const subDisplay = ch.baseSubscribers + (isSub ? 1 : 0);
+
+      document.getElementById("channel-header-card").innerHTML = `
+        <div class="h-28 sm:h-36 w-full" style="background: linear-gradient(120deg, hsla(${ch.hueA}, 75%, 24%, 0.9), #11151F 55%, hsla(${ch.hueB}, 80%, 24%, 0.9));"></div>
+        <div class="px-5 sm:px-8 pb-6 -mt-10 sm:-mt-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-end gap-4">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-4 border-surface shadow-xl shrink-0">
+              ${getChannelAvatarSvg(ch)}
+            </div>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-electricBlue/15 border border-electricBlue/35 text-electricBlue font-mono text-xs font-bold">
+                  ${ch.id}
+                </span>
+                <span class="px-2.5 py-0.5 rounded bg-warmYellow/15 border border-warmYellow/35 text-warmYellow font-mono text-xs font-bold">
+                  ${totalVideos} Uploaded Videos
+                </span>
+                ${uploadedCount > 0 ? `<span class="px-2.5 py-0.5 rounded bg-tubeRed/20 text-tubeRed font-mono text-xs font-bold">+${uploadedCount} New</span>` : ""}
+              </div>
+              <h1 class="font-display text-2xl sm:text-3xl font-bold text-white">${escapeHtml(ch.name)}</h1>
+              <p class="font-mono text-xs text-slate-400">
+                ${escapeHtml(ch.handle)} &bull; ${escapeHtml(ch.specialty)} &bull; ${formatCompactNumber(subDisplay)} subscribers
+              </p>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-2xl pt-1">${escapeHtml(ch.bio)}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button type="button" onclick="toggleSubscribeChannel('${ch.id}')"
+              class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition ${
+                isSub
+                  ? "bg-surfaceElev text-warmYellow border border-warmYellow/40"
+                  : "bg-tubeRed hover:bg-tubeRedDark text-white shadow-glowRed"
+              }">
+              ${isSub ? "Subscribed" : "Subscribe"}
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Build range tabs (All, 1-25, 26-60, 61-115)
+      const rangeDefs = [
+        { key: "ALL", label: `All (${totalVideos})` },
+        { key: "1-25", label: "Reels 1–25" },
+        { key: "26-60", label: "Reels 26–60" },
+        { key: "61-115", label: "Reels 61–115+" }
+      ];
+      document.getElementById("channel-range-tabs").innerHTML = rangeDefs.map((r) => `
+        <button type="button" onclick="setChannelRangeFilter('${r.key}')"
+          class="px-3 py-1.5 rounded-lg font-mono text-xs font-bold transition ${
+            activeRangeFilter === r.key
+              ? "bg-electricBlue text-void"
+              : "bg-void hover:bg-surfaceHover text-slate-300 border border-borderSubtle"
+          }">
+          ${r.label}
+        </button>
+      `).join("");
+
+      renderChannelVideos(1);
+    }
+
+    function setChannelRangeFilter(rangeKey) {
+      activeRangeFilter = rangeKey;
+      document.querySelectorAll("#channel-range-tabs button").forEach((btn) => {
+        const isMatch = btn.getAttribute("onclick") === `setChannelRangeFilter('${rangeKey}')`;
+        btn.className = isMatch
+          ? "px-3 py-1.5 rounded-lg font-mono text-xs font-bold transition bg-electricBlue text-void"
+          : "px-3 py-1.5 rounded-lg font-mono text-xs font-bold transition bg-void hover:bg-surfaceHover text-slate-300 border border-borderSubtle";
+      });
+      renderChannelVideos(1);
+    }
+
+    function toggleSubscribeChannel(channelId) {
+      if (subscribedChannels.has(channelId)) {
+        subscribedChannels.delete(channelId);
+        showToast(`Unsubscribed from ${channelId}`);
+      } else {
+        subscribedChannels.add(channelId);
+        showToast(`Subscribed to ${channelId}`);
+      }
+      saveStateStorage();
+      if (activeView === "channel-detail" && activeChannelId === channelId) {
+        renderChannelDetailView(channelId);
+      }
+      if (activeView === "channels") {
+        renderChannelsDirectory(currentDirectoryPage);
+      }
+    }
+
+    function renderChannelVideos(page = 1) {
+      currentChannelVideoPage = page;
+      const ch = CHANNELS_BY_ID[activeChannelId];
+      if (!ch) return;
+
+      const allVideos = getChannelVideos(ch.id);
+      const q = (document.getElementById("channel-video-search")?.value || "").trim().toLowerCase();
+
+      const filtered = allVideos.filter((v, idx) => {
+        const humanPos = idx + 1;
+        if (activeRangeFilter === "1-25" && !(humanPos >= 1 && humanPos <= 25)) return false;
+        if (activeRangeFilter === "26-60" && !(humanPos >= 26 && humanPos <= 60)) return false;
+        if (activeRangeFilter === "61-115" && !(humanPos >= 61)) return false;
+
+        if (q) {
+          const hay = `${v.title} ${v.model || ""} ${v.prompt || ""} ${v.description || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / CHANNEL_VIDEOS_PER_PAGE));
+      const safePage = Math.min(Math.max(1, page), totalPages);
+      const start = (safePage - 1) * CHANNEL_VIDEOS_PER_PAGE;
+      const slice = filtered.slice(start, start + CHANNEL_VIDEOS_PER_PAGE);
+
+      document.getElementById("channel-videos-heading").textContent =
+        `${ch.name} — Uploaded Videos (${allVideos.length} Total)`;
+      document.getElementById("channel-videos-sub").textContent =
+        `Showing ${filtered.length} matching reels (Page ${safePage} of ${totalPages})`;
+
+      const grid = document.getElementById("channel-videos-grid");
+      if (slice.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-surface border border-borderSubtle rounded-2xl p-8 text-center space-y-2">
+            <p class="font-display font-bold text-white">No videos in this range/filter</p>
+            <button type="button" onclick="setChannelRangeFilter('ALL'); document.getElementById('channel-video-search').value=''; renderChannelVideos(1);" class="px-4 py-2 rounded-xl bg-electricBlue text-void text-xs font-bold">
+              Show All ${allVideos.length} Videos
+            </button>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = slice.map((v) => renderVideoCardHtml(v, ch)).join("");
+      }
+
+      renderPaginationControls("channel-videos-pagination", safePage, totalPages, "renderChannelVideos");
+      refreshAllVisibleCanvases();
+    }
+
+    // =======================================================================
+    // 8. VIDEO UPLOAD STUDIO MODAL LOGIC
+    // =======================================================================
+    function populateUploadChannelSelect() {
+      const sel = document.getElementById("upload-channel-select");
+      if (sel.options.length > 0) return;
+      const frag = document.createDocumentFragment();
+      CHANNELS_LIST.forEach((ch) => {
+        const opt = document.createElement("option");
+        opt.value = ch.id;
+        opt.textContent = `${ch.id} — ${ch.name} (${ch.specialty})`;
+        frag.appendChild(opt);
+      });
+      sel.appendChild(frag);
+    }
+
+    function syncUploadChannelByNumber(numVal) {
+      const n = parseInt(numVal, 10);
+      if (n >= 1 && n <= TOTAL_CHANNELS) {
+        document.getElementById("upload-channel-select").value = formatAicCode(n);
+      }
+    }
+
+    function openUploadModal(preferredChannelId = null) {
+      populateUploadChannelSelect();
+      const targetId = preferredChannelId && CHANNELS_BY_ID[preferredChannelId]
+        ? preferredChannelId
+        : (activeView === "channel-detail" ? activeChannelId : "AIC-0001");
+
+      document.getElementById("upload-channel-select").value = targetId;
+      document.getElementById("upload-channel-num").value = String(CHANNELS_BY_ID[targetId].index);
+
+      const modal = document.getElementById("upload-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeUploadModal() {
+      const modal = document.getElementById("upload-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function handleUploadVideoSubmit(e) {
+      e.preventDefault();
+      const channelId = document.getElementById("upload-channel-select").value;
+      const ch = CHANNELS_BY_ID[channelId];
+      if (!ch) return;
+
+      const title = document.getElementById("upload-title").value.trim();
+      const model = document.getElementById("upload-model").value.trim() || "AetherGen v4.2";
+      const duration = document.getElementById("upload-duration").value.trim() || "04:30";
+      const specialty = document.getElementById("upload-category").value || ch.specialty;
+      const prompt = document.getElementById("upload-prompt").value.trim() || "Procedural AI synthesis reel";
+      const videoUrl = document.getElementById("upload-video-url").value.trim();
+      const description = document.getElementById("upload-description").value.trim();
+
+      if (!title || !description) return;
+
+      const newVideo = {
+        id: `${channelId}-UP-${Date.now().toString().slice(-5)}`,
+        channelId,
+        channelName: ch.name,
+        specialty,
+        title,
+        model,
+        duration,
+        views: 1,
+        baseLikes: 1,
+        videoUrl,
+        isUserUpload: true,
+        prompt,
+        description
+      };
+
+      userUploadedVideos.unshift(newVideo);
+      saveStateStorage();
+      document.getElementById("upload-video-form").reset();
+      closeUploadModal();
+
+      const updatedCount = getChannelTotalVideoCount(channelId);
+      showToast(`Published "${title}" to ${channelId} (${updatedCount} videos total)`);
+
+      if (activeView === "channel-detail" && activeChannelId === channelId) {
+        renderChannelDetailView(channelId);
+      } else if (activeView === "channels") {
+        renderChannelsDirectory(currentDirectoryPage);
+      } else {
+        renderHomeFeed();
+      }
+    }
+
+    // =======================================================================
+    // 9. WATCH PLAYER MODAL & TIMELINE / TELEMETRY LOOP
+    // =======================================================================
+    let currentWatchingVideo = null;
+    let currentWatchingChannel = null;
+    let watchIsPlaying = true;
+    let watchProgress = 0; // 0..1000
+    let watchAnimFrameId = null;
+    let watchLastTimestamp = 0;
+
+    function parseDurationToSeconds(durStr) {
+      const parts = String(durStr || "04:00").split(":").map((n) => parseInt(n, 10));
+      if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+        return Math.max(15, parts[0] * 60 + parts[1]);
+      }
+      return 240;
+    }
+
+    function formatSeconds(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function openWatchModal(videoId, channelId) {
+      const ch = CHANNELS_BY_ID[channelId] || CHANNELS_BY_ID["AIC-0001"];
+      const vid = findVideoById(videoId, ch.id) || generateDeterministicVideo(ch, 1);
+
+      currentWatchingVideo = vid;
+      currentWatchingChannel = ch;
+      watchProgress = 0;
+      watchIsPlaying = true;
+
+      document.getElementById("watch-aic-badge").textContent = ch.id;
+      document.getElementById("watch-modal-title").textContent = vid.title;
+      document.getElementById("watch-model-badge").textContent = vid.model || ch.specialty;
+      document.getElementById("watch-description").textContent = vid.description;
+      document.getElementById("watch-prompt-line").textContent = `Prompt: ${vid.prompt || "Generative frame sequence"}`;
+
+      document.getElementById("watch-channel-avatar").innerHTML = getChannelAvatarSvg(ch);
+      document.getElementById("watch-channel-name").textContent = ch.name;
+      document.getElementById("watch-channel-meta").textContent =
+        `${ch.id} • ${ch.specialty} • ${getChannelTotalVideoCount(ch.id)} videos`;
+
+      const chLink = document.getElementById("watch-channel-link");
+      chLink.onclick = () => {
+        closeWatchModal();
+        navigateToView("channel-detail", ch.id);
+      };
+      document.getElementById("watch-open-channel-btn").onclick = () => {
+        closeWatchModal();
+        navigateToView("channel-detail", ch.id);
+      };
+
+      updateWatchLikeSubButtons();
+      renderWatchRelatedList(ch.id, vid.id);
+
+      const modal = document.getElementById("watch-modal");
+      const html5Video = document.getElementById("watch-html5-video");
+      const canvas = document.getElementById("watch-canvas");
+
+      stopWatchLoop();
+
+      const customUrl = (vid.videoUrl || "").trim();
+      if (customUrl) {
+        canvas.classList.add("hidden");
+        html5Video.classList.remove("hidden");
+        html5Video.src = customUrl;
+        html5Video.onerror = () => {
+          html5Video.classList.add("hidden");
+          canvas.classList.remove("hidden");
+          startWatchCanvasLoop();
+        };
+        html5Video.play().catch(() => {});
+      } else {
+        html5Video.pause();
+        html5Video.removeAttribute("src");
+        html5Video.classList.add("hidden");
+        canvas.classList.remove("hidden");
+        startWatchCanvasLoop();
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function renderWatchRelatedList(channelId, activeVidId) {
+      const chVideos = getChannelVideos(channelId).filter((v) => v.id !== activeVidId).slice(0, 6);
+      document.getElementById("watch-related-list").innerHTML = chVideos.map((rv) => `
+        <button type="button" onclick="openWatchModal('${escapeHtml(rv.id)}', '${escapeHtml(channelId)}')"
+          class="w-full text-left p-2.5 rounded-xl bg-void hover:bg-surfaceHover border border-borderSubtle flex items-center justify-between gap-2 transition">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-white truncate">${escapeHtml(rv.title)}</div>
+            <div class="font-mono text-[10px] text-slate-400">${escapeHtml(rv.model || "AI Reel")}</div>
+          </div>
+          <span class="font-mono text-[11px] text-warmYellow shrink-0">${escapeHtml(rv.duration)}</span>
+        </button>
+      `).join("");
+    }
+
+    function updateWatchLikeSubButtons() {
+      if (!currentWatchingVideo || !currentWatchingChannel) return;
+      const isLiked = likedVideoIds.has(currentWatchingVideo.id);
+      const likeTotal = (currentWatchingVideo.baseLikes || 50) + (isLiked ? 1 : 0);
+      const likeBtn = document.getElementById("watch-like-btn");
+      likeBtn.className = isLiked
+        ? "px-3 py-1.5 rounded-lg bg-tubeRed/20 border border-tubeRed font-mono text-xs font-bold text-tubeRed transition"
+        : "px-3 py-1.5 rounded-lg bg-void hover:bg-surfaceHover border border-borderSubtle font-mono text-xs font-semibold text-white transition";
+      document.getElementById("watch-like-count").textContent = String(likeTotal);
+
+      const isSub = subscribedChannels.has(currentWatchingChannel.id);
+      const subBtn = document.getElementById("watch-sub-btn");
+      subBtn.textContent = isSub ? "Subscribed" : "Subscribe";
+      subBtn.className = isSub
+        ? "px-3.5 py-1.5 rounded-lg bg-warmYellow text-void font-bold text-xs transition"
+        : "px-3.5 py-1.5 rounded-lg bg-electricBlue hover:bg-electricBlueDeep text-void font-bold text-xs transition";
+    }
+
+    function toggleWatchLike() {
+      if (!currentWatchingVideo) return;
+      if (likedVideoIds.has(currentWatchingVideo.id)) {
+        likedVideoIds.delete(currentWatchingVideo.id);
+      } else {
+        likedVideoIds.add(currentWatchingVideo.id);
+      }
+      saveStateStorage();
+      updateWatchLikeSubButtons();
+    }
+
+    function toggleWatchSubscription() {
+      if (!currentWatchingChannel) return;
+      toggleSubscribeChannel(currentWatchingChannel.id);
+      updateWatchLikeSubButtons();
+    }
+
+    function toggleWatchPlayback() {
+      const html5Video = document.getElementById("watch-html5-video");
+      if (!html5Video.classList.contains("hidden")) {
+        if (html5Video.paused) {
+          html5Video.play().catch(() => {});
+          watchIsPlaying = true;
+        } else {
+          html5Video.pause();
+          watchIsPlaying = false;
+        }
+      } else {
+        watchIsPlaying = !watchIsPlaying;
+      }
+      document.getElementById("watch-play-toggle-btn").textContent = watchIsPlaying ? "Pause" : "Play";
+    }
+
+    function handleWatchScrub(val) {
+      watchProgress = parseInt(val, 10) || 0;
+      const html5Video = document.getElementById("watch-html5-video");
+      if (!html5Video.classList.contains("hidden") && html5Video.duration) {
+        html5Video.currentTime = (watchProgress / 1000) * html5Video.duration;
+      }
+      updateWatchTimeReadout();
+    }
+
+    function updateWatchTimeReadout() {
+      const totalSec = parseDurationToSeconds(currentWatchingVideo?.duration);
+      const curSec = (watchProgress / 1000) * totalSec;
+      document.getElementById("watch-time-readout").textContent =
+        `${formatSeconds(curSec)} / ${formatSeconds(totalSec)}`;
+      document.getElementById("watch-scrubber").value = String(Math.round(watchProgress));
+
+      const stage = Math.floor((watchProgress / 1000) * 4) + 1;
+      const capEl = document.getElementById("watch-caption-text");
+      if (capEl && currentWatchingVideo) {
+        capEl.textContent = `[${currentWatchingVideo.channelId} • PASS ${stage}/4] ${currentWatchingVideo.model || "AI Render"} — ${currentWatchingVideo.title}`;
+      }
+    }
+
+    function startWatchCanvasLoop() {
+      watchLastTimestamp = performance.now();
+      const totalSec = parseDurationToSeconds(currentWatchingVideo?.duration);
+      const canvas = document.getElementById("watch-canvas");
+
+      function tick(now) {
+        const dt = Math.min(0.1, (now - watchLastTimestamp) * 0.001);
+        watchLastTimestamp = now;
+
+        if (watchIsPlaying) {
+          watchProgress += (dt / totalSec) * 1000;
+          if (watchProgress > 1000) watchProgress = 0;
+          updateWatchTimeReadout();
+        }
+
+        const simTime = (watchProgress / 1000) * totalSec;
+        renderAiCanvasFrame(canvas, currentWatchingVideo, currentWatchingChannel, simTime);
+        watchAnimFrameId = requestAnimationFrame(tick);
+      }
+
+      updateWatchTimeReadout();
+      document.getElementById("watch-play-toggle-btn").textContent = "Pause";
+      watchAnimFrameId = requestAnimationFrame(tick);
+    }
+
+    function stopWatchLoop() {
+      if (watchAnimFrameId) {
+        cancelAnimationFrame(watchAnimFrameId);
+        watchAnimFrameId = null;
+      }
+    }
+
+    function closeWatchModal() {
+      const html5Video = document.getElementById("watch-html5-video");
+      html5Video.pause();
+      stopWatchLoop();
+      const modal = document.getElementById("watch-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      currentWatchingVideo = null;
+      currentWatchingChannel = null;
+    }
+
+    function handleBackdropClose(e, modalId, closeFn) {
+      if (e.target && e.target.id === modalId) closeFn();
+    }
+
+    // =======================================================================
+    // 10. INITIALIZATION & RESIZE HANDLERS
+    // =======================================================================
+    window.addEventListener("resize", () => {
+      refreshAllVisibleCanvases();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeUploadModal();
+        closeWatchModal();
+      }
+    });
+
+    window.onload = function () {
+      initDirectorySpecialtyOptions();
+      populateUploadChannelSelect();
+      renderHomeFeed();
+    };
+  </script>
+</body>
+</html>
